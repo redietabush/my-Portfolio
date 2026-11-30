@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Design tokens (RGB channels so Tailwind opacity modifiers work) ---------- */
+:root,
+[data-theme='dark'] {
+  --bg: 14 15 19; /*        #0E0F13 page */
+  --bg-alt: 21 23 29; /*    #15171D alternating sections */
+  --surface: 27 30 38; /*   #1B1E26 cards */
+  --surface-2: 35 38 48; /* raised elements inside cards */
+  --line: 255 255 255; /*   borders: white at low opacity */
+  --line-alpha: 0.08;
+  --ink: 242 242 240; /*    #F2F2F0 */
+  --muted: 155 157 166; /*  #9B9DA6 */
+  --subtle: 98 101 111; /*  #62656F */
+  color-scheme: dark;
+}
+
+/* Light variant of the same neutral system (keeps the theme toggle working) */
+[data-theme='light'] {
+  --bg: 250 250 249;
+  --bg-alt: 243 243 241;
+  --surface: 255 255 255;
+  --surface-2: 244 244 242;
+  --line: 17 18 22;
+  --line-alpha: 0.1;
+  --ink: 17 18 22;
+  --muted: 82 84 92;
+  --subtle: 120 122 130;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    @apply bg-bg font-sans text-ink antialiased;
+      }
+
+  ::selection {
+    background: rgb(139 92 246 / 0.35);
+    color: rgb(var(--ink));
+  }
+
+  :focus-visible {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .border-hairline {
+    border-color: rgb(var(--line) / var(--line-alpha));
+  }
+
+  .section {
+    @apply relative py-20 sm:py-28 lg:py-32;
+  }
+
+  .section-alt {
+    @apply bg-bg-alt;
+  }
+
+  .container-site {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8;
+  }
+
+  /* One highlighted word per heading — solid violet, no gradients */
+  .text-accent {
+    @apply text-violet;
+  }
+
+  .card {
+    @apply rounded-2xl border bg-surface border-hairline;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-subtle;
+  }
+
+  .btn {
+    @apply relative inline-flex select-none items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet focus-visible:ring-offset-2 focus-visible:ring-offset-bg active:scale-[0.98];
+  }
+
+  .btn-primary {
+    @apply btn bg-violet text-white hover:bg-violet-hover;
+  }
+
+  .btn-ghost {
+    @apply btn border bg-transparent text-ink border-hairline hover:border-line/25 hover:bg-line/[0.04];
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-md border px-2 py-0.5 font-mono text-[11px] text-muted border-hairline;
+  }
+
+  .icon-btn {
+    @apply flex h-10 w-10 items-center justify-center rounded-full border text-muted transition-colors duration-200 border-hairline hover:border-line/25 hover:text-ink;
+  }
+}
+
+/* Hide scrollbars on horizontal chip rows (mobile skill tabs) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--bg-alt));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--surface-2));
+  border-radius: 999px;
+  border: 2px solid rgb(var(--bg-alt));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
